@@ -1,6 +1,6 @@
 # 部署说明
 
-> 最后更新：2026-12-28
+> 最后更新：2026-12-28（删除全部 Environment，仅用仓库级 Secret）
 
 ## 架构
 
@@ -27,14 +27,20 @@ push 到 main
 | `SSH_PRIVATE_KEY` | 见下方「密钥」 |
 | `DEPLOY_PATH` | `/var/www/chenen.club` |
 
-### ⚠️ 不要用 Environment secrets
+### ⚠️ 只用仓库级 Secret，不要引入 Environment
 
-仓库里存在一个名为 `SSH_PRIVATE_KEY` 的 Environment，里面也有同名 Secret。
-**workflow 没有声明 `environment:`，所以它们不生效。**
+**2026-12-28 已删除仓库里所有 Environment**（原有的 `SSH_PRIVATE_KEY` 和 `Production` 两个），
+现在仓库没有任何环境，全部 Secret 都配在**仓库级**。
 
-而且**不要**为了"规范"去加 `environment:` —— GitHub 的规则是 job 声明环境后，
-`secrets` 上下文里**同名时环境级覆盖仓库级**，会导致"只更新仓库 Secret 却静默失败"。
-保持只用仓库级 Secret 最简单可靠。
+为什么不用 Environment：
+
+1. workflow 没有声明 `environment:` 时，环境里的 Secret **根本不生效**，纯摆设
+2. 一旦为了"规范"加上 `environment:`，GitHub 的规则是 `secrets` 上下文里
+   **同名时环境级覆盖仓库级** —— 以后只更新仓库 Secret 就会静默失败
+3. 环境名 `SSH_PRIVATE_KEY` 与 Secret 重名，极易误判
+
+如果将来需要「生产部署需人工审批」，再新建一个语义清晰的环境（如 `production`），
+配 Required reviewers，并在 workflow 里加 `environment: production`。
 
 ## 密钥
 
