@@ -32,7 +32,31 @@ jobs:
           username: ${{ secrets.SSH_USER }}
           key: ${{ secrets.SSH_PRIVATE_KEY }}
           script: |
+            set -e
             cd ${{ secrets.DEPLOY_PATH }} || { echo "❌ DEPLOY_PATH 不存在"; exit 1; }
-            git fetch origin main
+
+            TARGET=${{ github.sha }}
+            echo "目标提交：${TARGET:0:7}"
+
+            # GitHub 的 git 服务偶发在 push 后十几秒内仍返回旧 ref，
+            # 直接 fetch 会「成功」地部署上一个版本（静默失败）。这里轮询直到同步。
+            for i in 1 2 3 4 5 6 7 8; do
+              git fetch origin main
+              CUR=$(git rev-parse origin/main)
+              if [ "$CUR" = "$TARGET" ]; then
+                echo "✅ 远端已同步"
+                break
+              fi
+              echo "⏳ 远端仍为 ${CUR:0:7}，等待同步（$i/8）"
+              sleep 5
+            done
+
             git reset --hard origin/main
-            echo "✅ 部署完成 $(date) @ $(git rev-parse --short HEAD)"
+
+            HEAD_NOW=$(git rev-parse HEAD)
+            if [ "$HEAD_NOW" != "$TARGET" ]; then
+              echo "❌ 同步超时：当前 HEAD=${HEAD_NOW:0:7}，期望 ${TARGET:0:7}"
+              exit 1
+            fi
+
+            echo "✅ 部署完成 $(date) @ ${HEAD_NOW:0:7}"
