@@ -3,11 +3,28 @@ name: Deploy to Server
 on:
   push:
     branches: [main]
+  # 允许在 Actions 页面手动触发，改完 Secret 不必再推代码
+  workflow_dispatch:
+
+concurrency:
+  group: deploy-main
+  cancel-in-progress: false
 
 jobs:
   deploy:
     runs-on: ubuntu-latest
     steps:
+      - name: 校验 SSH 私钥格式
+        run: |
+          umask 077
+          printf '%s\n' "${{ secrets.SSH_PRIVATE_KEY }}" > /tmp/deploy_key
+          if ! ssh-keygen -y -f /tmp/deploy_key > /tmp/deploy_key.pub 2>/tmp/keyerr; then
+            echo "❌ SSH_PRIVATE_KEY 无法解析，请检查是否完整粘贴（含 BEGIN/END 两行）"
+            cat /tmp/keyerr
+            exit 1
+          fi
+          echo "✅ 私钥格式正确，指纹：$(ssh-keygen -lf /tmp/deploy_key.pub)"
+
       - name: Deploy via SSH
         uses: appleboy/ssh-action@v1
         with:
@@ -15,7 +32,7 @@ jobs:
           username: ${{ secrets.SSH_USER }}
           key: ${{ secrets.SSH_PRIVATE_KEY }}
           script: |
-            cd ${{ secrets.DEPLOY_PATH }}
+            cd ${{ secrets.DEPLOY_PATH }} || { echo "❌ DEPLOY_PATH 不存在"; exit 1; }
             git fetch origin main
             git reset --hard origin/main
-            echo "✅ 部署完成 $(date)"
+            echo "✅ 部署完成 $(date) @ $(git rev-parse --short HEAD)"
