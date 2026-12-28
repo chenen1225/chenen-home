@@ -1,57 +1,24 @@
 :root {
+    --color-bg-dark: #0a0f1e;
+    --color-bg-card: rgba(15, 23, 42, 0.75);
     --color-primary: #3b82f6;
     --color-secondary: #06b6d4;
     --color-accent: #a855f7;
     --color-success: #10b981;
+    --color-text-main: #f1f5f9;
+    --color-text-muted: #94a3b8;
+    --glass-border: rgba(59, 130, 246, 0.12);
+    --glow-primary: 0 0 24px rgba(59, 130, 246, 0.35), 0 0 48px rgba(6, 182, 212, 0.1);
     --font-sans: 'Inter', 'Noto Sans SC', sans-serif;
     --font-mono: 'Fira Code', monospace;
-
-    /* 默认白天模式变量 */
-    --color-bg-page: #f8fafc;
-    --color-bg-card: rgba(255, 255, 255, 0.85);
-    --color-text-main: #0f172a;
-    --color-text-muted: #475569;
-    --glass-border: rgba(0, 0, 0, 0.08);
-    --glow-primary: 0 4px 20px rgba(59, 130, 246, 0.15);
-    --grid-line-main: rgba(226, 232, 240, 0.8);
-    --grid-line-sub: rgba(241, 245, 249, 0.5);
-    --nav-bg: rgba(255, 255, 255, 0.8);
-    --nav-border: rgba(0, 0, 0, 0.08);
-    --scroll-track: #f1f5f9;
-    --scroll-thumb: #cbd5e1;
-    --scroll-thumb-hover: #94a3b8;
-    --hero-overlay-from: rgba(248, 250, 252, 0.4);
-    --hero-overlay-via: rgba(248, 250, 252, 0.9);
-    --hero-overlay-to: #f8fafc;
-}
-
-html.dark {
-    /* 夜晚模式变量 */
-    --color-bg-page: #0f172a;
-    --color-bg-card: rgba(30, 41, 59, 0.7);
-    --color-text-main: #f8fafc;
-    --color-text-muted: #94a3b8;
-    --glass-border: rgba(255, 255, 255, 0.1);
-    --glow-primary: 0 0 20px rgba(59, 130, 246, 0.5);
-    --grid-line-main: rgba(15, 23, 42, 0.9);
-    --grid-line-sub: rgba(30, 41, 59, 0.3);
-    --nav-bg: rgba(15, 23, 42, 0.8);
-    --nav-border: rgba(255, 255, 255, 0.1);
-    --scroll-track: #0f172a;
-    --scroll-thumb: #334155;
-    --scroll-thumb-hover: #475569;
-    --hero-overlay-from: rgba(15, 23, 42, 0.4);
-    --hero-overlay-via: rgba(15, 23, 42, 0.9);
-    --hero-overlay-to: #0f172a;
 }
 
 body {
-    background-color: var(--color-bg-page);
+    background-color: var(--color-bg-dark);
     color: var(--color-text-main);
     font-family: var(--font-sans);
     margin: 0;
     overflow-x: hidden;
-    transition: background-color 0.3s ease, color 0.3s ease;
 }
 
 /* 背景网格效果 */
@@ -62,46 +29,32 @@ body {
     width: 100%;
     height: 100%;
     background-image: 
-        linear-gradient(var(--grid-line-main) 2px, transparent 2px),
-        linear-gradient(90deg, var(--grid-line-main) 2px, transparent 2px),
-        linear-gradient(var(--grid-line-sub) 1px, transparent 1px),
-        linear-gradient(90deg, var(--grid-line-sub) 1px, transparent 1px);
+        linear-gradient(rgba(15, 23, 42, 0.9) 2px, transparent 2px),
+        linear-gradient(90deg, rgba(15, 23, 42, 0.9) 2px, transparent 2px),
+        linear-gradient(rgba(30, 41, 59, 0.3) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(30, 41, 59, 0.3) 1px, transparent 1px);
     background-size: 100px 100px, 100px 100px, 20px 20px, 20px 20px;
     z-index: -1;
-    transition: background-image 0.3s ease;
 }
 
 /* 玻璃拟态卡片 */
 .glass-card {
     background: var(--color-bg-card);
-    backdrop-filter: blur(12px);
+    backdrop-filter: blur(16px);
     border: 1px solid var(--glass-border);
     border-radius: 1rem;
     transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+    box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1), 0 2px 4px -2px rgba(0, 0, 0, 0.1);
 }
 
 .glass-card:hover {
-    border-color: rgba(59, 130, 246, 0.4);
-    box-shadow: var(--glow-primary);
-    transform: translateY(-5px);
+    border-color: rgba(59, 130, 246, 0.35);
+    box-shadow: var(--glow-primary), 0 8px 16px -4px rgba(0, 0, 0, 0.15);
+    transform: translateY(-4px);
 }
 
 /* 渐变文本 */
 .text-gradient {
-    background: linear-gradient(135deg, #60a5fa 0%, #22d3ee 100%);
-    -webkit-background-clip: text;
-    -webkit-text-fill-color: transparent;
-}
-
-/* 渐变文本 */
-.text-gradient {
-    background: linear-gradient(135deg, #2563eb 0%, #06b6d4 100%);
-    -webkit-background-clip: text;
-    -webkit-text-fill-color: transparent;
-    transition: background 0.3s ease;
-}
-
-html.dark .text-gradient {
     background: linear-gradient(135deg, #60a5fa 0%, #22d3ee 100%);
     -webkit-background-clip: text;
     -webkit-text-fill-color: transparent;
@@ -109,10 +62,9 @@ html.dark .text-gradient {
 
 /* 导航栏样式 */
 nav {
-    background: var(--nav-bg) !important;
+    background: rgba(15, 23, 42, 0.8) !important;
     backdrop-filter: blur(16px);
-    border-bottom: 1px solid var(--nav-border);
-    transition: background 0.3s ease, border-color 0.3s ease;
+    border-bottom: 1px solid var(--glass-border);
 }
 
 .nav-link {
@@ -137,15 +89,10 @@ nav {
     position: absolute;
     width: 500px;
     height: 500px;
-    background: radial-gradient(circle, rgba(59, 130, 246, 0.12) 0%, transparent 70%);
+    background: radial-gradient(circle, rgba(59, 130, 246, 0.15) 0%, transparent 70%);
     border-radius: 50%;
     filter: blur(80px);
     z-index: -1;
-    transition: background 0.3s ease;
-}
-
-html.dark .blob {
-    background: radial-gradient(circle, rgba(59, 130, 246, 0.15) 0%, transparent 70%);
 }
 
 /* 动画 */
@@ -176,305 +123,645 @@ html.dark .blob {
 }
 
 ::-webkit-scrollbar-track {
-    background: var(--scroll-track);
-    transition: background 0.3s ease;
+    background: var(--color-bg-dark);
 }
 
 ::-webkit-scrollbar-thumb {
-    background: var(--scroll-thumb);
+    background: #334155;
     border-radius: 4px;
-    transition: background 0.3s ease;
 }
 
 ::-webkit-scrollbar-thumb:hover {
-    background: var(--scroll-thumb-hover);
+    background: #475569;
 }
 
-/* ==========================================
-   主题接管与映射：白天模式 (Light Mode)
-   ========================================== */
-html:not(.dark) .bg-\[\#0f172a\],
-html:not(.dark) .bg-slate-900,
-html:not(.dark) .bg-slate-950,
-html:not(.dark) .bg-\[\#1e293b\]\/50,
-html:not(.dark) .bg-\[\#1e293b\],
-html:not(.dark) .bg-\[\#0f172a\]\/60 {
-    background-color: var(--color-bg-page) !important;
+/* ===== SECTION 03: Agent 与 Harness 工程 ===== */
+.hs-ref a {
+    color: #fbbf24;
+    font-weight: 700;
+    text-decoration: none;
+    padding: 0 2px;
+}
+.hs-ref a:hover {
+    text-decoration: underline;
+}
+#section-harness svg text {
+    font-family: 'Noto Sans SC', 'Inter', sans-serif;
+}
+#section-harness pre code {
+    font-family: 'Fira Code', monospace;
+}
+#section-harness svg {
+    max-width: 100%;
+    height: auto;
 }
 
-html:not(.dark) .bg-white\/5 {
-    background-color: rgba(255, 255, 255, 0.8) !important;
-    border-color: rgba(0, 0, 0, 0.06) !important;
+/* ============================================================
+   白天模式（Light Theme）
+   默认暗色；<html data-theme="light"> 时生效。
+   由 index.html 顶部内联脚本 + js/main.js 的切换按钮控制。
+   ============================================================ */
+
+html[data-theme="dark"]  { --page-fg: #ffffff; color-scheme: dark;  }
+html[data-theme="light"] {
+    --page-fg: #0f172a;
+    --color-bg-dark: #f5f7fb;
+    --color-bg-card: rgba(255, 255, 255, 0.88);
+    --color-text-main: #0f172a;
+    --color-text-muted: #64748b;
+    --glass-border: rgba(15, 23, 42, 0.08);
+    --glow-primary: 0 8px 22px rgba(37, 99, 235, 0.10), 0 2px 6px rgba(15, 23, 42, 0.05);
+    color-scheme: light;
 }
 
-html:not(.dark) .bg-white\/10 {
-    background-color: rgba(0, 0, 0, 0.03) !important;
+/* 主题切换时的平滑过渡（仅在切换瞬间挂载） */
+html.theme-anim, html.theme-anim *, html.theme-anim *::before, html.theme-anim *::after {
+    transition: background-color .28s ease, border-color .28s ease, color .28s ease,
+                fill .28s ease, stroke .28s ease, box-shadow .28s ease !important;
 }
 
-/* 解决 Hero 遮罩 */
-html:not(.dark) .bg-gradient-to-b.from-slate-950\/40.via-\[\#0f172a\]\/90.to-\[\#0f172a\] {
-    background-image: linear-gradient(to bottom, var(--hero-overlay-from), var(--hero-overlay-via), var(--hero-overlay-to)) !important;
+/* ---------- 基础 ---------- */
+html[data-theme="light"] body { background-color: #f5f7fb; color: #0f172a; }
+html[data-theme="light"] nav { background: rgba(255, 255, 255, 0.86) !important; border-bottom-color: #e2e8f0 !important; box-shadow: 0 2px 12px rgba(15,23,42,.06) !important; }
+html[data-theme="light"] .bg-grid {
+    background-image:
+        linear-gradient(rgba(226, 232, 240, 0.9) 2px, transparent 2px),
+        linear-gradient(90deg, rgba(226, 232, 240, 0.9) 2px, transparent 2px),
+        linear-gradient(rgba(203, 213, 225, 0.35) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(203, 213, 225, 0.35) 1px, transparent 1px);
+}
+html[data-theme="light"] .glass-card { background: rgba(255,255,255,.88); border-color: rgba(15,23,42,.08); box-shadow: 0 2px 8px rgba(15,23,42,.05); }
+html[data-theme="light"] .glass-card:hover { border-color: rgba(37,99,235,.35); box-shadow: var(--glow-primary); }
+html[data-theme="light"] .text-gradient { background: linear-gradient(135deg, #2563eb 0%, #0891b2 100%); -webkit-background-clip: text; background-clip: text; -webkit-text-fill-color: transparent; }
+html[data-theme="light"] .blob { background: radial-gradient(circle, rgba(37,99,235,.12) 0%, transparent 70%); }
+html[data-theme="light"] ::-webkit-scrollbar-track { background: #f1f5f9; }
+html[data-theme="light"] ::-webkit-scrollbar-thumb { background: #cbd5e1; }
+html[data-theme="light"] ::-webkit-scrollbar-thumb:hover { background: #94a3b8; }
+html[data-theme="light"] .hs-ref a { color: #b45309; }
+
+/* ---------- 文字 ---------- */
+html[data-theme="light"] .text-white { color: var(--page-fg); }
+html[data-theme="light"] .text-slate-100 { color: #1e293b; }
+html[data-theme="light"] .text-slate-200 { color: #334155; }
+html[data-theme="light"] .text-slate-300 { color: #475569; }
+html[data-theme="light"] .text-slate-400 { color: #64748b; }
+html[data-theme="light"] .text-slate-500 { color: #94a3b8; }
+html[data-theme="light"] .text-gray-400  { color: #6b7280; }
+html[data-theme="light"] .text-stone-800 { color: #292524; }
+
+/* ---------- 背景 ---------- */
+html[data-theme="light"] [class~="bg-[#0f172a]"]        { background-color: #f8fafc; }
+html[data-theme="light"] [class~="bg-[#0f172a]/60"]     { background-color: rgba(248,250,252,.6); }
+html[data-theme="light"] [class~="bg-[#0f172a]/80"]     { background-color: rgba(255,255,255,.86); }
+html[data-theme="light"] [class~="bg-[#0b1120]"]        { background-color: #f1f5f9; }
+html[data-theme="light"] [class~="bg-[#1e293b]/50"]     { background-color: rgba(226,232,240,.55); }
+html[data-theme="light"] .bg-slate-900   { background-color: #ffffff; }
+html[data-theme="light"] .bg-slate-950\/60 { background-color: rgba(241,245,249,.7); }
+html[data-theme="light"] .bg-slate-800   { background-color: #ffffff; }
+html[data-theme="light"] .bg-slate-800\/50 { background-color: rgba(255,255,255,.55); }
+html[data-theme="light"] .bg-slate-800\/60 { background-color: rgba(255,255,255,.78); }
+html[data-theme="light"] .bg-slate-800\/70 { background-color: rgba(255,255,255,.88); }
+html[data-theme="light"] .bg-slate-700   { background-color: #e2e8f0; }
+html[data-theme="light"] .bg-slate-600   { background-color: #64748b; }
+html[data-theme="light"] .bg-stone-200   { background-color: #e7e5e4; }
+html[data-theme="light"] .bg-white\/5     { background-color: rgba(15,23,42,.045); }
+html[data-theme="light"] .bg-white\/\[0\.02\] { background-color: rgba(15,23,42,.02); }
+html[data-theme="light"] .bg-white\/\[0\.03\] { background-color: rgba(15,23,42,.03); }
+
+/* ---------- 边框 / 分隔线 ---------- */
+html[data-theme="light"] .border-white\/10 { border-color: #e2e8f0; }
+html[data-theme="light"] .border-white\/5  { border-color: #f1f5f9; }
+html[data-theme="light"] .border-slate-700 { border-color: #e2e8f0; }
+html[data-theme="light"] .border-slate-700\/60 { border-color: #e2e8f0; }
+html[data-theme="light"] .border-slate-800 { border-color: #e2e8f0; }
+html[data-theme="light"] .divide-white\/5  > :not([hidden]) ~ :not([hidden]) { border-color: #f1f5f9; }
+html[data-theme="light"] .divide-slate-700 > :not([hidden]) ~ :not([hidden]) { border-color: #e2e8f0; }
+
+/* ---------- 渐变 ---------- */
+html[data-theme="light"] .from-slate-800   { --tw-gradient-from: #ffffff; --tw-gradient-stops: var(--tw-gradient-from), var(--tw-gradient-to, rgba(255,255,255,0)); }
+html[data-theme="light"] .to-slate-800\/50  { --tw-gradient-to: #f8fafc; }
+html[data-theme="light"] .to-slate-900     { --tw-gradient-to: #f8fafc; }
+html[data-theme="light"] .from-slate-950\/40 { --tw-gradient-from: rgba(255,255,255,.72); --tw-gradient-stops: var(--tw-gradient-from), var(--tw-gradient-to, rgba(255,255,255,0)); }
+html[data-theme="light"] .via-\[\#0f172a\]\/90 { --tw-gradient-via: rgba(248,250,252,.93); }
+html[data-theme="light"] .to-\[\#0f172a\]    { --tw-gradient-to: #f8fafc; }
+html[data-theme="light"] .from-blue-900\/10  { --tw-gradient-from: rgba(219,234,254,.55); --tw-gradient-stops: var(--tw-gradient-from), var(--tw-gradient-to, rgba(219,234,254,0)); }
+html[data-theme="light"] .to-violet-900\/10  { --tw-gradient-to: rgba(237,233,254,.55); }
+html[data-theme="light"] .from-amber-900\/5  { --tw-gradient-from: rgba(254,243,199,.45); --tw-gradient-stops: var(--tw-gradient-from), var(--tw-gradient-to, rgba(254,243,199,0)); }
+html[data-theme="light"] .to-emerald-900\/5  { --tw-gradient-to: rgba(209,250,229,.45); }
+
+/* ---------- 强调色（白天加深文字、减淡底色） ---------- */
+html[data-theme="light"] .text-blue-400 { color: #2563eb; }
+html[data-theme="light"] .text-blue-300 { color: #1d4ed8; }
+html[data-theme="light"] .text-blue-200\/70 { color: #1e40af; }
+html[data-theme="light"] .bg-blue-900\/30 { background-color: #eff6ff; }
+html[data-theme="light"] .bg-blue-900\/50 { background-color: #dbeafe; }
+html[data-theme="light"] .bg-blue-950\/30 { background-color: #eff6ff; }
+html[data-theme="light"] .bg-blue-500\/20 { background-color: #dbeafe; }
+html[data-theme="light"] .bg-blue-500\/10 { background-color: #eff6ff; }
+html[data-theme="light"] .bg-blue-500\/5  { background-color: #eff6ff; }
+html[data-theme="light"] .bg-blue-600\/20 { background-color: #dbeafe; }
+html[data-theme="light"] .bg-blue-600\/10 { background-color: #eff6ff; }
+html[data-theme="light"] .border-blue-500\/30 { border-color: #bfdbfe; }
+html[data-theme="light"] .border-blue-500\/20 { border-color: #bfdbfe; }
+html[data-theme="light"] .border-blue-500\/10 { border-color: #dbeafe; }
+html[data-theme="light"] .border-blue-800 { border-color: #bfdbfe; }
+html[data-theme="light"] .border-blue-700 { border-color: #93c5fd; }
+html[data-theme="light"] .border-blue-400\/50 { border-color: #93c5fd; }
+html[data-theme="light"] .text-cyan-400 { color: #0891b2; }
+html[data-theme="light"] .text-cyan-300 { color: #0e7490; }
+html[data-theme="light"] .text-cyan-200\/70 { color: #155e75; }
+html[data-theme="light"] .bg-cyan-900\/30 { background-color: #ecfeff; }
+html[data-theme="light"] .bg-cyan-900\/50 { background-color: #cffafe; }
+html[data-theme="light"] .bg-cyan-950\/30 { background-color: #ecfeff; }
+html[data-theme="light"] .bg-cyan-500\/20 { background-color: #cffafe; }
+html[data-theme="light"] .bg-cyan-500\/10 { background-color: #ecfeff; }
+html[data-theme="light"] .bg-cyan-500\/5  { background-color: #ecfeff; }
+html[data-theme="light"] .bg-cyan-600\/20 { background-color: #cffafe; }
+html[data-theme="light"] .bg-cyan-600\/10 { background-color: #ecfeff; }
+html[data-theme="light"] .border-cyan-500\/30 { border-color: #a5f3fc; }
+html[data-theme="light"] .border-cyan-500\/20 { border-color: #a5f3fc; }
+html[data-theme="light"] .border-cyan-500\/10 { border-color: #cffafe; }
+html[data-theme="light"] .border-cyan-800 { border-color: #a5f3fc; }
+html[data-theme="light"] .border-cyan-700 { border-color: #67e8f9; }
+html[data-theme="light"] .border-cyan-400\/50 { border-color: #67e8f9; }
+html[data-theme="light"] .text-emerald-400 { color: #059669; }
+html[data-theme="light"] .text-emerald-300 { color: #047857; }
+html[data-theme="light"] .text-emerald-200\/70 { color: #065f46; }
+html[data-theme="light"] .bg-emerald-900\/30 { background-color: #ecfdf5; }
+html[data-theme="light"] .bg-emerald-900\/50 { background-color: #d1fae5; }
+html[data-theme="light"] .bg-emerald-950\/30 { background-color: #ecfdf5; }
+html[data-theme="light"] .bg-emerald-500\/20 { background-color: #d1fae5; }
+html[data-theme="light"] .bg-emerald-500\/10 { background-color: #ecfdf5; }
+html[data-theme="light"] .bg-emerald-500\/5  { background-color: #ecfdf5; }
+html[data-theme="light"] .bg-emerald-600\/20 { background-color: #d1fae5; }
+html[data-theme="light"] .bg-emerald-600\/10 { background-color: #ecfdf5; }
+html[data-theme="light"] .border-emerald-500\/30 { border-color: #a7f3d0; }
+html[data-theme="light"] .border-emerald-500\/20 { border-color: #a7f3d0; }
+html[data-theme="light"] .border-emerald-500\/10 { border-color: #d1fae5; }
+html[data-theme="light"] .border-emerald-800 { border-color: #a7f3d0; }
+html[data-theme="light"] .border-emerald-700 { border-color: #6ee7b7; }
+html[data-theme="light"] .border-emerald-400\/50 { border-color: #6ee7b7; }
+html[data-theme="light"] .text-violet-400 { color: #7c3aed; }
+html[data-theme="light"] .text-violet-300 { color: #6d28d9; }
+html[data-theme="light"] .text-violet-200\/70 { color: #5b21b6; }
+html[data-theme="light"] .bg-violet-900\/30 { background-color: #f5f3ff; }
+html[data-theme="light"] .bg-violet-900\/50 { background-color: #ede9fe; }
+html[data-theme="light"] .bg-violet-950\/30 { background-color: #f5f3ff; }
+html[data-theme="light"] .bg-violet-500\/20 { background-color: #ede9fe; }
+html[data-theme="light"] .bg-violet-500\/10 { background-color: #f5f3ff; }
+html[data-theme="light"] .bg-violet-500\/5  { background-color: #f5f3ff; }
+html[data-theme="light"] .bg-violet-600\/20 { background-color: #ede9fe; }
+html[data-theme="light"] .bg-violet-600\/10 { background-color: #f5f3ff; }
+html[data-theme="light"] .border-violet-500\/30 { border-color: #ddd6fe; }
+html[data-theme="light"] .border-violet-500\/20 { border-color: #ddd6fe; }
+html[data-theme="light"] .border-violet-500\/10 { border-color: #ede9fe; }
+html[data-theme="light"] .border-violet-800 { border-color: #ddd6fe; }
+html[data-theme="light"] .border-violet-700 { border-color: #c4b5fd; }
+html[data-theme="light"] .border-violet-400\/50 { border-color: #c4b5fd; }
+html[data-theme="light"] .text-purple-400 { color: #9333ea; }
+html[data-theme="light"] .text-purple-300 { color: #7e22ce; }
+html[data-theme="light"] .text-purple-200\/70 { color: #6b21a8; }
+html[data-theme="light"] .bg-purple-900\/30 { background-color: #faf5ff; }
+html[data-theme="light"] .bg-purple-900\/50 { background-color: #f3e8ff; }
+html[data-theme="light"] .bg-purple-950\/30 { background-color: #faf5ff; }
+html[data-theme="light"] .bg-purple-500\/20 { background-color: #f3e8ff; }
+html[data-theme="light"] .bg-purple-500\/10 { background-color: #faf5ff; }
+html[data-theme="light"] .bg-purple-500\/5  { background-color: #faf5ff; }
+html[data-theme="light"] .bg-purple-600\/20 { background-color: #f3e8ff; }
+html[data-theme="light"] .bg-purple-600\/10 { background-color: #faf5ff; }
+html[data-theme="light"] .border-purple-500\/30 { border-color: #e9d5ff; }
+html[data-theme="light"] .border-purple-500\/20 { border-color: #e9d5ff; }
+html[data-theme="light"] .border-purple-500\/10 { border-color: #f3e8ff; }
+html[data-theme="light"] .border-purple-800 { border-color: #e9d5ff; }
+html[data-theme="light"] .border-purple-700 { border-color: #d8b4fe; }
+html[data-theme="light"] .border-purple-400\/50 { border-color: #d8b4fe; }
+html[data-theme="light"] .text-red-400 { color: #dc2626; }
+html[data-theme="light"] .text-red-300 { color: #b91c1c; }
+html[data-theme="light"] .text-red-200\/70 { color: #991b1b; }
+html[data-theme="light"] .bg-red-900\/30 { background-color: #fef2f2; }
+html[data-theme="light"] .bg-red-900\/50 { background-color: #fee2e2; }
+html[data-theme="light"] .bg-red-950\/30 { background-color: #fef2f2; }
+html[data-theme="light"] .bg-red-500\/20 { background-color: #fee2e2; }
+html[data-theme="light"] .bg-red-500\/10 { background-color: #fef2f2; }
+html[data-theme="light"] .bg-red-500\/5  { background-color: #fef2f2; }
+html[data-theme="light"] .bg-red-600\/20 { background-color: #fee2e2; }
+html[data-theme="light"] .bg-red-600\/10 { background-color: #fef2f2; }
+html[data-theme="light"] .border-red-500\/30 { border-color: #fecaca; }
+html[data-theme="light"] .border-red-500\/20 { border-color: #fecaca; }
+html[data-theme="light"] .border-red-500\/10 { border-color: #fee2e2; }
+html[data-theme="light"] .border-red-800 { border-color: #fecaca; }
+html[data-theme="light"] .border-red-700 { border-color: #fca5a5; }
+html[data-theme="light"] .border-red-400\/50 { border-color: #fca5a5; }
+html[data-theme="light"] .text-orange-400 { color: #ea580c; }
+html[data-theme="light"] .text-orange-300 { color: #c2410c; }
+html[data-theme="light"] .text-orange-200\/70 { color: #9a3412; }
+html[data-theme="light"] .bg-orange-900\/30 { background-color: #fff7ed; }
+html[data-theme="light"] .bg-orange-900\/50 { background-color: #ffedd5; }
+html[data-theme="light"] .bg-orange-950\/30 { background-color: #fff7ed; }
+html[data-theme="light"] .bg-orange-500\/20 { background-color: #ffedd5; }
+html[data-theme="light"] .bg-orange-500\/10 { background-color: #fff7ed; }
+html[data-theme="light"] .bg-orange-500\/5  { background-color: #fff7ed; }
+html[data-theme="light"] .bg-orange-600\/20 { background-color: #ffedd5; }
+html[data-theme="light"] .bg-orange-600\/10 { background-color: #fff7ed; }
+html[data-theme="light"] .border-orange-500\/30 { border-color: #fed7aa; }
+html[data-theme="light"] .border-orange-500\/20 { border-color: #fed7aa; }
+html[data-theme="light"] .border-orange-500\/10 { border-color: #ffedd5; }
+html[data-theme="light"] .border-orange-800 { border-color: #fed7aa; }
+html[data-theme="light"] .border-orange-700 { border-color: #fdba74; }
+html[data-theme="light"] .border-orange-400\/50 { border-color: #fdba74; }
+html[data-theme="light"] .text-yellow-400 { color: #ca8a04; }
+html[data-theme="light"] .text-yellow-300 { color: #a16207; }
+html[data-theme="light"] .text-yellow-200\/70 { color: #854d0e; }
+html[data-theme="light"] .bg-yellow-900\/30 { background-color: #fefce8; }
+html[data-theme="light"] .bg-yellow-900\/50 { background-color: #fef9c3; }
+html[data-theme="light"] .bg-yellow-950\/30 { background-color: #fefce8; }
+html[data-theme="light"] .bg-yellow-500\/20 { background-color: #fef9c3; }
+html[data-theme="light"] .bg-yellow-500\/10 { background-color: #fefce8; }
+html[data-theme="light"] .bg-yellow-500\/5  { background-color: #fefce8; }
+html[data-theme="light"] .bg-yellow-600\/20 { background-color: #fef9c3; }
+html[data-theme="light"] .bg-yellow-600\/10 { background-color: #fefce8; }
+html[data-theme="light"] .border-yellow-500\/30 { border-color: #fef08a; }
+html[data-theme="light"] .border-yellow-500\/20 { border-color: #fef08a; }
+html[data-theme="light"] .border-yellow-500\/10 { border-color: #fef9c3; }
+html[data-theme="light"] .border-yellow-800 { border-color: #fef08a; }
+html[data-theme="light"] .border-yellow-700 { border-color: #fde047; }
+html[data-theme="light"] .border-yellow-400\/50 { border-color: #fde047; }
+html[data-theme="light"] .text-rose-400 { color: #e11d48; }
+html[data-theme="light"] .text-rose-300 { color: #be123c; }
+html[data-theme="light"] .text-rose-200\/70 { color: #9f1239; }
+html[data-theme="light"] .bg-rose-900\/30 { background-color: #fff1f2; }
+html[data-theme="light"] .bg-rose-900\/50 { background-color: #ffe4e6; }
+html[data-theme="light"] .bg-rose-950\/30 { background-color: #fff1f2; }
+html[data-theme="light"] .bg-rose-500\/20 { background-color: #ffe4e6; }
+html[data-theme="light"] .bg-rose-500\/10 { background-color: #fff1f2; }
+html[data-theme="light"] .bg-rose-500\/5  { background-color: #fff1f2; }
+html[data-theme="light"] .bg-rose-600\/20 { background-color: #ffe4e6; }
+html[data-theme="light"] .bg-rose-600\/10 { background-color: #fff1f2; }
+html[data-theme="light"] .border-rose-500\/30 { border-color: #fecdd3; }
+html[data-theme="light"] .border-rose-500\/20 { border-color: #fecdd3; }
+html[data-theme="light"] .border-rose-500\/10 { border-color: #ffe4e6; }
+html[data-theme="light"] .border-rose-800 { border-color: #fecdd3; }
+html[data-theme="light"] .border-rose-700 { border-color: #fda4af; }
+html[data-theme="light"] .border-rose-400\/50 { border-color: #fda4af; }
+html[data-theme="light"] .text-teal-400 { color: #0d9488; }
+html[data-theme="light"] .text-teal-300 { color: #0f766e; }
+html[data-theme="light"] .text-teal-200\/70 { color: #115e59; }
+html[data-theme="light"] .bg-teal-900\/30 { background-color: #f0fdfa; }
+html[data-theme="light"] .bg-teal-900\/50 { background-color: #ccfbf1; }
+html[data-theme="light"] .bg-teal-950\/30 { background-color: #f0fdfa; }
+html[data-theme="light"] .bg-teal-500\/20 { background-color: #ccfbf1; }
+html[data-theme="light"] .bg-teal-500\/10 { background-color: #f0fdfa; }
+html[data-theme="light"] .bg-teal-500\/5  { background-color: #f0fdfa; }
+html[data-theme="light"] .bg-teal-600\/20 { background-color: #ccfbf1; }
+html[data-theme="light"] .bg-teal-600\/10 { background-color: #f0fdfa; }
+html[data-theme="light"] .border-teal-500\/30 { border-color: #99f6e4; }
+html[data-theme="light"] .border-teal-500\/20 { border-color: #99f6e4; }
+html[data-theme="light"] .border-teal-500\/10 { border-color: #ccfbf1; }
+html[data-theme="light"] .border-teal-800 { border-color: #99f6e4; }
+html[data-theme="light"] .border-teal-700 { border-color: #5eead4; }
+html[data-theme="light"] .border-teal-400\/50 { border-color: #5eead4; }
+html[data-theme="light"] .text-pink-400 { color: #db2777; }
+html[data-theme="light"] .text-pink-300 { color: #be185d; }
+html[data-theme="light"] .text-pink-200\/70 { color: #9d174d; }
+html[data-theme="light"] .bg-pink-900\/30 { background-color: #fdf2f8; }
+html[data-theme="light"] .bg-pink-900\/50 { background-color: #fce7f3; }
+html[data-theme="light"] .bg-pink-950\/30 { background-color: #fdf2f8; }
+html[data-theme="light"] .bg-pink-500\/20 { background-color: #fce7f3; }
+html[data-theme="light"] .bg-pink-500\/10 { background-color: #fdf2f8; }
+html[data-theme="light"] .bg-pink-500\/5  { background-color: #fdf2f8; }
+html[data-theme="light"] .bg-pink-600\/20 { background-color: #fce7f3; }
+html[data-theme="light"] .bg-pink-600\/10 { background-color: #fdf2f8; }
+html[data-theme="light"] .border-pink-500\/30 { border-color: #fbcfe8; }
+html[data-theme="light"] .border-pink-500\/20 { border-color: #fbcfe8; }
+html[data-theme="light"] .border-pink-500\/10 { border-color: #fce7f3; }
+html[data-theme="light"] .border-pink-800 { border-color: #fbcfe8; }
+html[data-theme="light"] .border-pink-700 { border-color: #f9a8d4; }
+html[data-theme="light"] .border-pink-400\/50 { border-color: #f9a8d4; }
+html[data-theme="light"] .text-amber-400 { color: #d97706; }
+html[data-theme="light"] .text-amber-300 { color: #b45309; }
+html[data-theme="light"] .text-amber-200\/70 { color: #92400e; }
+html[data-theme="light"] .bg-amber-900\/30 { background-color: #fffbeb; }
+html[data-theme="light"] .bg-amber-900\/50 { background-color: #fef3c7; }
+html[data-theme="light"] .bg-amber-950\/30 { background-color: #fffbeb; }
+html[data-theme="light"] .bg-amber-500\/20 { background-color: #fef3c7; }
+html[data-theme="light"] .bg-amber-500\/10 { background-color: #fffbeb; }
+html[data-theme="light"] .bg-amber-500\/5  { background-color: #fffbeb; }
+html[data-theme="light"] .bg-amber-600\/20 { background-color: #fef3c7; }
+html[data-theme="light"] .bg-amber-600\/10 { background-color: #fffbeb; }
+html[data-theme="light"] .border-amber-500\/30 { border-color: #fde68a; }
+html[data-theme="light"] .border-amber-500\/20 { border-color: #fde68a; }
+html[data-theme="light"] .border-amber-500\/10 { border-color: #fef3c7; }
+html[data-theme="light"] .border-amber-800 { border-color: #fde68a; }
+html[data-theme="light"] .border-amber-700 { border-color: #fcd34d; }
+html[data-theme="light"] .border-amber-400\/50 { border-color: #fcd34d; }
+html[data-theme="light"] .text-sky-400 { color: #0284c7; }
+html[data-theme="light"] .text-sky-300 { color: #0369a1; }
+html[data-theme="light"] .text-sky-200\/70 { color: #075985; }
+html[data-theme="light"] .bg-sky-900\/30 { background-color: #f0f9ff; }
+html[data-theme="light"] .bg-sky-900\/50 { background-color: #e0f2fe; }
+html[data-theme="light"] .bg-sky-950\/30 { background-color: #f0f9ff; }
+html[data-theme="light"] .bg-sky-500\/20 { background-color: #e0f2fe; }
+html[data-theme="light"] .bg-sky-500\/10 { background-color: #f0f9ff; }
+html[data-theme="light"] .bg-sky-500\/5  { background-color: #f0f9ff; }
+html[data-theme="light"] .bg-sky-600\/20 { background-color: #e0f2fe; }
+html[data-theme="light"] .bg-sky-600\/10 { background-color: #f0f9ff; }
+html[data-theme="light"] .border-sky-500\/30 { border-color: #bae6fd; }
+html[data-theme="light"] .border-sky-500\/20 { border-color: #bae6fd; }
+html[data-theme="light"] .border-sky-500\/10 { border-color: #e0f2fe; }
+html[data-theme="light"] .border-sky-800 { border-color: #bae6fd; }
+html[data-theme="light"] .border-sky-700 { border-color: #7dd3fc; }
+html[data-theme="light"] .border-sky-400\/50 { border-color: #7dd3fc; }
+html[data-theme="light"] .text-green-400 { color: #16a34a; }
+html[data-theme="light"] .text-green-300 { color: #15803d; }
+html[data-theme="light"] .text-green-200\/70 { color: #166534; }
+html[data-theme="light"] .bg-green-900\/30 { background-color: #f0fdf4; }
+html[data-theme="light"] .bg-green-900\/50 { background-color: #dcfce7; }
+html[data-theme="light"] .bg-green-950\/30 { background-color: #f0fdf4; }
+html[data-theme="light"] .bg-green-500\/20 { background-color: #dcfce7; }
+html[data-theme="light"] .bg-green-500\/10 { background-color: #f0fdf4; }
+html[data-theme="light"] .bg-green-500\/5  { background-color: #f0fdf4; }
+html[data-theme="light"] .bg-green-600\/20 { background-color: #dcfce7; }
+html[data-theme="light"] .bg-green-600\/10 { background-color: #f0fdf4; }
+html[data-theme="light"] .border-green-500\/30 { border-color: #bbf7d0; }
+html[data-theme="light"] .border-green-500\/20 { border-color: #bbf7d0; }
+html[data-theme="light"] .border-green-500\/10 { border-color: #dcfce7; }
+html[data-theme="light"] .border-green-800 { border-color: #bbf7d0; }
+html[data-theme="light"] .border-green-700 { border-color: #86efac; }
+html[data-theme="light"] .border-green-400\/50 { border-color: #86efac; }
+html[data-theme="light"] .text-indigo-400 { color: #4f46e5; }
+html[data-theme="light"] .text-indigo-300 { color: #4338ca; }
+html[data-theme="light"] .text-indigo-200\/70 { color: #3730a3; }
+html[data-theme="light"] .bg-indigo-900\/30 { background-color: #eef2ff; }
+html[data-theme="light"] .bg-indigo-900\/50 { background-color: #e0e7ff; }
+html[data-theme="light"] .bg-indigo-950\/30 { background-color: #eef2ff; }
+html[data-theme="light"] .bg-indigo-500\/20 { background-color: #e0e7ff; }
+html[data-theme="light"] .bg-indigo-500\/10 { background-color: #eef2ff; }
+html[data-theme="light"] .bg-indigo-500\/5  { background-color: #eef2ff; }
+html[data-theme="light"] .bg-indigo-600\/20 { background-color: #e0e7ff; }
+html[data-theme="light"] .bg-indigo-600\/10 { background-color: #eef2ff; }
+html[data-theme="light"] .border-indigo-500\/30 { border-color: #c7d2fe; }
+html[data-theme="light"] .border-indigo-500\/20 { border-color: #c7d2fe; }
+html[data-theme="light"] .border-indigo-500\/10 { border-color: #e0e7ff; }
+html[data-theme="light"] .border-indigo-800 { border-color: #c7d2fe; }
+html[data-theme="light"] .border-indigo-700 { border-color: #a5b4fc; }
+html[data-theme="light"] .border-indigo-400\/50 { border-color: #a5b4fc; }
+html[data-theme="light"] .text-fuchsia-400 { color: #c026d3; }
+html[data-theme="light"] .text-fuchsia-300 { color: #a21caf; }
+html[data-theme="light"] .text-fuchsia-200\/70 { color: #86198f; }
+html[data-theme="light"] .bg-fuchsia-900\/30 { background-color: #fdf4ff; }
+html[data-theme="light"] .bg-fuchsia-900\/50 { background-color: #fae8ff; }
+html[data-theme="light"] .bg-fuchsia-950\/30 { background-color: #fdf4ff; }
+html[data-theme="light"] .bg-fuchsia-500\/20 { background-color: #fae8ff; }
+html[data-theme="light"] .bg-fuchsia-500\/10 { background-color: #fdf4ff; }
+html[data-theme="light"] .bg-fuchsia-500\/5  { background-color: #fdf4ff; }
+html[data-theme="light"] .bg-fuchsia-600\/20 { background-color: #fae8ff; }
+html[data-theme="light"] .bg-fuchsia-600\/10 { background-color: #fdf4ff; }
+html[data-theme="light"] .border-fuchsia-500\/30 { border-color: #f5d0fe; }
+html[data-theme="light"] .border-fuchsia-500\/20 { border-color: #f5d0fe; }
+html[data-theme="light"] .border-fuchsia-500\/10 { border-color: #fae8ff; }
+html[data-theme="light"] .border-fuchsia-800 { border-color: #f5d0fe; }
+html[data-theme="light"] .border-fuchsia-700 { border-color: #f0abfc; }
+html[data-theme="light"] .border-fuchsia-400\/50 { border-color: #f0abfc; }
+html[data-theme="light"] .text-stone-400 { color: #57534e; }
+html[data-theme="light"] .text-stone-300 { color: #44403c; }
+html[data-theme="light"] .text-stone-200\/70 { color: #292524; }
+html[data-theme="light"] .bg-stone-900\/30 { background-color: #fafaf9; }
+html[data-theme="light"] .bg-stone-900\/50 { background-color: #f5f5f4; }
+html[data-theme="light"] .bg-stone-950\/30 { background-color: #fafaf9; }
+html[data-theme="light"] .bg-stone-500\/20 { background-color: #f5f5f4; }
+html[data-theme="light"] .bg-stone-500\/10 { background-color: #fafaf9; }
+html[data-theme="light"] .bg-stone-500\/5  { background-color: #fafaf9; }
+html[data-theme="light"] .bg-stone-600\/20 { background-color: #f5f5f4; }
+html[data-theme="light"] .bg-stone-600\/10 { background-color: #fafaf9; }
+html[data-theme="light"] .border-stone-500\/30 { border-color: #e7e5e4; }
+html[data-theme="light"] .border-stone-500\/20 { border-color: #e7e5e4; }
+html[data-theme="light"] .border-stone-500\/10 { border-color: #f5f5f4; }
+html[data-theme="light"] .border-stone-800 { border-color: #e7e5e4; }
+html[data-theme="light"] .border-stone-700 { border-color: #d6d3d1; }
+html[data-theme="light"] .border-stone-400\/50 { border-color: #d6d3d1; }
+html[data-theme="light"] .border-t-green-500\/50  { border-top-color: #86efac; }
+html[data-theme="light"] .border-t-yellow-500\/50 { border-top-color: #fde047; }
+
+/* 实心强调色容器内文字保持白色 */
+html[data-theme="light"] :is([class~="bg-blue-600"],[class~="bg-blue-500"],[class~="bg-emerald-600"],[class~="bg-emerald-500"],[class~="bg-violet-600"],[class~="bg-violet-500"],[class~="bg-cyan-600"],[class~="bg-cyan-500"],[class~="bg-indigo-600"],[class~="bg-indigo-500"],[class~="bg-pink-600"],[class~="bg-pink-500"],[class~="bg-rose-600"],[class~="bg-teal-600"],[class~="bg-purple-600"],[class~="bg-red-600"],[class~="bg-red-500"],[class~="bg-fuchsia-600"],[class~="bg-amber-600"],[class~="bg-orange-500"],[class~="bg-slate-600"],[class~="from-blue-600"],[class~="from-purple-600"],[class~="from-blue-500"]) { --page-fg: #ffffff; }
+
+/* 内联 SVG 配色 */
+html[data-theme="light"] svg [fill="#0f172a" i] { fill: #ffffff; }
+html[data-theme="light"] svg [fill="#0b1120" i] { fill: #f8fafc; }
+html[data-theme="light"] svg [fill="#101a2e" i] { fill: #f1f5f9; }
+html[data-theme="light"] svg [fill="#131c31" i] { fill: #eef2f7; }
+html[data-theme="light"] svg [fill="#1e293b" i] { fill: #e2e8f0; }
+html[data-theme="light"] svg [fill="#1c1917" i] { fill: #f5f5f4; }
+html[data-theme="light"] svg [fill="#292524" i] { fill: #e7e5e4; }
+html[data-theme="light"] svg [fill="#111827" i] { fill: #f3f4f6; }
+html[data-theme="light"] svg [fill="#082f49" i] { fill: #e0f2fe; }
+html[data-theme="light"] svg [fill="#064e3b" i] { fill: #d1fae5; }
+html[data-theme="light"] svg [fill="#1e1b4b" i] { fill: #ede9fe; }
+html[data-theme="light"] svg [fill="#312e81" i] { fill: #e0e7ff; }
+html[data-theme="light"] svg [fill="#500724" i] { fill: #ffe4e6; }
+html[data-theme="light"] svg [fill="#0e7490" i] { fill: #0891b2; }
+html[data-theme="light"] svg [fill="#4338ca" i] { fill: #4f46e5; }
+html[data-theme="light"] svg [fill="#cbd5e1" i] { fill: #334155; }
+html[data-theme="light"] svg [fill="#94a3b8" i] { fill: #64748b; }
+html[data-theme="light"] svg [fill="#e2e8f0" i] { fill: #1e293b; }
+html[data-theme="light"] svg [fill="#f8fafc" i] { fill: #0f172a; }
+html[data-theme="light"] svg [fill="#e7e5e4" i] { fill: #292524; }
+html[data-theme="light"] svg [fill="#a8a29e" i] { fill: #57534e; }
+html[data-theme="light"] svg [fill="#d6d3d1" i] { fill: #44403c; }
+html[data-theme="light"] svg [stroke="#475569" i] { stroke: #cbd5e1; }
+html[data-theme="light"] svg [stroke="#334155" i] { stroke: #cbd5e1; }
+html[data-theme="light"] svg [stroke="#78716c" i] { stroke: #d6d3d1; }
+html[data-theme="light"] svg [stroke="#ffffff" i] { stroke: #0f172a; }
+html[data-theme="light"] svg [stroke="#1e293b" i] { stroke: #cbd5e1; }
+html[data-theme="light"] svg [stroke="#0b1120" i] { stroke: #e2e8f0; }
+html[data-theme="light"] svg [stroke="#64748b" i] { stroke: #94a3b8; }
+html[data-theme="light"] svg [stop-color="#0b1120" i] { stop-color: #f8fafc; }
+html[data-theme="light"] svg [stop-color="#101a2e" i] { stop-color: #f1f5f9; }
+html[data-theme="light"] svg [stop-color="#131c31" i] { stop-color: #eef2f7; }
+
+/* ---------- 主题切换按钮 ---------- */
+#theme-toggle .icon-sun  { display: none; }
+#theme-toggle .icon-moon { display: inline-block; }
+html[data-theme="light"] #theme-toggle .icon-sun  { display: inline-block; }
+html[data-theme="light"] #theme-toggle .icon-moon { display: none; }
+#theme-toggle { -webkit-tap-highlight-color: transparent; }
+#theme-toggle:active { transform: scale(.94); }
+
+/* ---------- 内联 SVG 文字（白天加深，避免浅底浅字） ---------- */
+html[data-theme="light"] svg text[fill="#cbd5e1" i] { fill: #334155; }
+html[data-theme="light"] svg text[fill="#94a3b8" i] { fill: #64748b; }
+html[data-theme="light"] svg text[fill="#64748b" i] { fill: #475569; }
+html[data-theme="light"] svg text[fill="#e2e8f0" i] { fill: #1e293b; }
+html[data-theme="light"] svg text[fill="#f8fafc" i] { fill: #0f172a; }
+html[data-theme="light"] svg text[fill="#e7e5e4" i] { fill: #292524; }
+html[data-theme="light"] svg text[fill="#a8a29e" i] { fill: #57534e; }
+html[data-theme="light"] svg text[fill="#d6d3d1" i] { fill: #44403c; }
+html[data-theme="light"] svg text[fill="#fcd34d" i] { fill: #b45309; }
+html[data-theme="light"] svg text[fill="#fbbf24" i] { fill: #b45309; }
+html[data-theme="light"] svg text[fill="#fdba74" i] { fill: #c2410c; }
+html[data-theme="light"] svg text[fill="#6ee7b7" i] { fill: #047857; }
+html[data-theme="light"] svg text[fill="#a7f3d0" i] { fill: #065f46; }
+html[data-theme="light"] svg text[fill="#34d399" i] { fill: #059669; }
+html[data-theme="light"] svg text[fill="#7dd3fc" i] { fill: #0369a1; }
+html[data-theme="light"] svg text[fill="#bae6fd" i] { fill: #075985; }
+html[data-theme="light"] svg text[fill="#bfdbfe" i] { fill: #1e40af; }
+html[data-theme="light"] svg text[fill="#c4b5fd" i] { fill: #6d28d9; }
+html[data-theme="light"] svg text[fill="#ddd6fe" i] { fill: #5b21b6; }
+html[data-theme="light"] svg text[fill="#c7d2fe" i] { fill: #4338ca; }
+html[data-theme="light"] svg text[fill="#a5b4fc" i] { fill: #4338ca; }
+html[data-theme="light"] svg text[fill="#e0e7ff" i] { fill: #3730a3; }
+html[data-theme="light"] svg text[fill="#818cf8" i] { fill: #4f46e5; }
+html[data-theme="light"] svg text[fill="#fda4af" i] { fill: #be123c; }
+html[data-theme="light"] svg text[fill="#fecdd3" i] { fill: #9f1239; }
+html[data-theme="light"] svg text[fill="#f9a8d4" i] { fill: #be185d; }
+html[data-theme="light"] svg text[fill="#fbcfe8" i] { fill: #9d174d; }
+html[data-theme="light"] svg text[fill="#cffafe" i] { fill: #155e75; }
+html[data-theme="light"] svg text[fill="#67e8f9" i] { fill: #0e7490; }
+
+/* 白天模式背景网格调柔 */
+html[data-theme="light"] .bg-grid {
+    background-image:
+        linear-gradient(rgba(203, 213, 225, 0.55) 2px, transparent 2px),
+        linear-gradient(90deg, rgba(203, 213, 225, 0.55) 2px, transparent 2px),
+        linear-gradient(rgba(226, 232, 240, 0.55) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(226, 232, 240, 0.55) 1px, transparent 1px);
 }
 
-/* 解决其他渐变背景 */
-html:not(.dark) .bg-gradient-to-b.from-blue-900\/10.to-violet-900\/10 {
-    background-image: linear-gradient(to bottom, rgba(37, 99, 235, 0.06), rgba(139, 92, 246, 0.06)) !important;
-}
+/* ============================================================
+   白天模式 · 对比度修正（WCAG AA）
+   ============================================================ */
+html[data-theme="light"] .text-slate-400 { color: #4b5a6e; }
+html[data-theme="light"] .text-slate-500 { color: #5f6e82; }
+html[data-theme="light"] .text-gray-400  { color: #6b7280; }
 
-html:not(.dark) .bg-gradient-to-r.from-slate-800.to-slate-800\/50 {
-    background-image: linear-gradient(to right, #ffffff, rgba(255, 255, 255, 0.6)) !important;
-    border-color: rgba(0, 0, 0, 0.06) !important;
-    box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.05);
-}
+html[data-theme="light"] .text-blue-400 { color: #2563eb; }
+html[data-theme="light"] .text-blue-300 { color: #1e40af; }
+html[data-theme="light"] .text-blue-200 { color: #1e3a8a; }
+html[data-theme="light"] .text-blue-200\/70 { color: #1e3a8a; }
+html[data-theme="light"] .text-cyan-400 { color: #0e7490; }
+html[data-theme="light"] .text-cyan-300 { color: #155e75; }
+html[data-theme="light"] .text-cyan-200 { color: #164e63; }
+html[data-theme="light"] .text-cyan-200\/70 { color: #164e63; }
+html[data-theme="light"] .text-emerald-400 { color: #047857; }
+html[data-theme="light"] .text-emerald-300 { color: #065f46; }
+html[data-theme="light"] .text-emerald-200 { color: #064e3b; }
+html[data-theme="light"] .text-emerald-200\/70 { color: #064e3b; }
+html[data-theme="light"] .text-violet-400 { color: #7c3aed; }
+html[data-theme="light"] .text-violet-300 { color: #5b21b6; }
+html[data-theme="light"] .text-violet-200 { color: #4c1d95; }
+html[data-theme="light"] .text-violet-200\/70 { color: #4c1d95; }
+html[data-theme="light"] .text-purple-400 { color: #9333ea; }
+html[data-theme="light"] .text-purple-300 { color: #6b21a8; }
+html[data-theme="light"] .text-purple-200 { color: #581c87; }
+html[data-theme="light"] .text-purple-200\/70 { color: #581c87; }
+html[data-theme="light"] .text-red-400 { color: #dc2626; }
+html[data-theme="light"] .text-red-300 { color: #991b1b; }
+html[data-theme="light"] .text-red-200 { color: #7f1d1d; }
+html[data-theme="light"] .text-red-200\/70 { color: #7f1d1d; }
+html[data-theme="light"] .text-orange-400 { color: #c2410c; }
+html[data-theme="light"] .text-orange-300 { color: #9a3412; }
+html[data-theme="light"] .text-orange-200 { color: #7c2d12; }
+html[data-theme="light"] .text-orange-200\/70 { color: #7c2d12; }
+html[data-theme="light"] .text-yellow-400 { color: #a16207; }
+html[data-theme="light"] .text-yellow-300 { color: #854d0e; }
+html[data-theme="light"] .text-yellow-200 { color: #713f12; }
+html[data-theme="light"] .text-yellow-200\/70 { color: #713f12; }
+html[data-theme="light"] .text-rose-400 { color: #e11d48; }
+html[data-theme="light"] .text-rose-300 { color: #9f1239; }
+html[data-theme="light"] .text-rose-200 { color: #881337; }
+html[data-theme="light"] .text-rose-200\/70 { color: #881337; }
+html[data-theme="light"] .text-teal-400 { color: #0f766e; }
+html[data-theme="light"] .text-teal-300 { color: #115e59; }
+html[data-theme="light"] .text-teal-200 { color: #134e4a; }
+html[data-theme="light"] .text-teal-200\/70 { color: #134e4a; }
+html[data-theme="light"] .text-pink-400 { color: #db2777; }
+html[data-theme="light"] .text-pink-300 { color: #9d174d; }
+html[data-theme="light"] .text-pink-200 { color: #831843; }
+html[data-theme="light"] .text-pink-200\/70 { color: #831843; }
+html[data-theme="light"] .text-amber-400 { color: #b45309; }
+html[data-theme="light"] .text-amber-300 { color: #92400e; }
+html[data-theme="light"] .text-amber-200 { color: #78350f; }
+html[data-theme="light"] .text-amber-200\/70 { color: #78350f; }
+html[data-theme="light"] .text-sky-400 { color: #0369a1; }
+html[data-theme="light"] .text-sky-300 { color: #075985; }
+html[data-theme="light"] .text-sky-200 { color: #0c4a6e; }
+html[data-theme="light"] .text-sky-200\/70 { color: #0c4a6e; }
+html[data-theme="light"] .text-green-400 { color: #15803d; }
+html[data-theme="light"] .text-green-300 { color: #166534; }
+html[data-theme="light"] .text-green-200 { color: #14532d; }
+html[data-theme="light"] .text-green-200\/70 { color: #14532d; }
+html[data-theme="light"] .text-indigo-400 { color: #4f46e5; }
+html[data-theme="light"] .text-indigo-300 { color: #3730a3; }
+html[data-theme="light"] .text-indigo-200 { color: #312e81; }
+html[data-theme="light"] .text-indigo-200\/70 { color: #312e81; }
+html[data-theme="light"] .text-fuchsia-400 { color: #c026d3; }
+html[data-theme="light"] .text-fuchsia-300 { color: #86198f; }
+html[data-theme="light"] .text-fuchsia-200 { color: #701a75; }
+html[data-theme="light"] .text-fuchsia-200\/70 { color: #701a75; }
+html[data-theme="light"] .text-stone-400 { color: #57534e; }
+html[data-theme="light"] .text-stone-300 { color: #292524; }
+html[data-theme="light"] .text-stone-200 { color: #1c1917; }
+html[data-theme="light"] .text-stone-200\/70 { color: #1c1917; }
 
-/* 文字颜色重置 */
-html:not(.dark) .text-white,
-html:not(.dark) .text-slate-100,
-html:not(.dark) .text-slate-200 {
-    color: var(--color-text-main) !important;
-}
+/* 引用角标在浅底上也要可读 */
+html[data-theme="light"] sup.citation a, html[data-theme="light"] .citation a { color: #4b5a6e; text-decoration: underline; text-underline-offset: 2px; }
+html[data-theme="light"] sup.citation a:hover, html[data-theme="light"] .citation a:hover { color: #2563eb; }
 
-html:not(.dark) .text-slate-300,
-html:not(.dark) .text-slate-400 {
-    color: var(--color-text-muted) !important;
-}
+/* 白天模式 · 对比度修正 第二轮 */
+html[data-theme="light"] .text-blue-400  { color: #1d4ed8; }
+html[data-theme="light"] .text-rose-400  { color: #be123c; }
+html[data-theme="light"] .text-pink-400  { color: #be185d; }
 
-/* 调暗彩色文本 */
-html:not(.dark) .text-cyan-400 { color: #0891b2 !important; }
-html:not(.dark) .text-blue-400 { color: #1d4ed8 !important; }
-html:not(.dark) .text-violet-400 { color: #6d28d9 !important; }
-html:not(.dark) .text-emerald-400 { color: #047857 !important; }
-html:not(.dark) .text-amber-400 { color: #b45309 !important; }
-html:not(.dark) .text-orange-400 { color: #c2410c !important; }
+/* 实心强调色底：白天加深一档，保证白字对比度 */
+html[data-theme="light"] .bg-cyan-600    { background-color: #0e7490; }
+html[data-theme="light"] .bg-emerald-600 { background-color: #047857; }
+html[data-theme="light"] .bg-teal-600    { background-color: #0f766e; }
+html[data-theme="light"] .bg-amber-600   { background-color: #b45309; }
+html[data-theme="light"] .bg-orange-500  { background-color: #c2410c; }
+html[data-theme="light"] .bg-slate-600   { background-color: #475569; }
 
-/* 带背景的彩色块 */
-html:not(.dark) .bg-cyan-950\/30 { background-color: rgba(6, 182, 212, 0.08) !important; }
-html:not(.dark) .bg-blue-900\/30 { background-color: rgba(37, 99, 235, 0.08) !important; }
-html:not(.dark) .bg-violet-900\/30 { background-color: rgba(139, 92, 246, 0.08) !important; }
-html:not(.dark) .bg-cyan-900\/30 { background-color: rgba(6, 182, 212, 0.08) !important; }
-
-/* 容器与边框 */
-html:not(.dark) .border-white\/10 { border-color: rgba(0, 0, 0, 0.08) !important; }
-html:not(.dark) .border-white\/5 { border-color: rgba(0, 0, 0, 0.04) !important; }
-	html:not(.dark) .border-slate-700 { border-color: rgba(0, 0, 0, 0.08) !important; }
-	html:not(.dark) .border-slate-600 { border-color: rgba(0, 0, 0, 0.1) !important; }
-
-/* 标题特定处理 */
-html:not(.dark) h3.text-white,
-html:not(.dark) h4.text-white,
-html:not(.dark) h5.text-white,
-html:not(.dark) span.text-white {
-    color: #0f172a !important;
-}
-
-/* 补充：卡片背景与悬停 */
-html:not(.dark) .glass-card {
-    background: var(--color-bg-card);
-    border-color: var(--glass-border);
-    box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.05), 0 2px 4px -1px rgba(0, 0, 0, 0.03);
-}
-
-html:not(.dark) .glass-card:hover {
-    border-color: rgba(59, 130, 246, 0.3) !important;
-    box-shadow: 0 10px 25px -5px rgba(59, 130, 246, 0.12), 0 8px 10px -6px rgba(59, 130, 246, 0.12) !important;
-}
-
-/* 大模型协同的卡片背景 */
-
-	/* 1. 流程图容器 & 2. 提示词工程 vs 上下文工程：bg-[#0f172a]/80 → 浅色 */
-	html:not(.dark) .bg-\[\#0f172a\]\/80 {
-	    background-color: rgba(255, 255, 255, 0.9) !important;
-	    border-color: rgba(0, 0, 0, 0.08) !important;
-	}
-
-	/* 3. 垂直搜索工具 & AI Agent工作台：bg-slate-800 → 白色卡片 */
-	html:not(.dark) .bg-slate-800 {
-	    background-color: #ffffff !important;
-	    border-color: rgba(0, 0, 0, 0.08) !important;
-	    box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.05), 0 2px 4px -1px rgba(0, 0, 0, 0.03) !important;
-	}
-	html:not(.dark) .bg-slate-800:hover {
-	    background-color: #ffffff !important;
-	    box-shadow: 0 10px 15px -3px rgba(0, 0, 0, 0.08) !important;
-	}
-
-	/* 3b. 生态关联关系 & 技术发展趋势：bg-slate-800/50 → 浅色半透明卡片 */
-	html:not(.dark) .bg-slate-800\/50 {
-	    background-color: rgba(255, 255, 255, 0.7) !important;
-	    border-color: rgba(0, 0, 0, 0.08) !important;
-	    box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.05), 0 2px 4px -1px rgba(0, 0, 0, 0.03) !important;
-	}
-	/* 生态关联关系 & 技术发展趋势：标题与列表文字颜色 */
-	html:not(.dark) .bg-slate-800\/50 h3.text-white {
-	    color: #0f172a !important;
-	}
-	html:not(.dark) .bg-slate-800\/50 h5.text-slate-200 {
-	    color: #1e293b !important;
-	}
-	html:not(.dark) .bg-slate-800\/50 p.text-slate-400 {
-	    color: #475569 !important;
-	}
-	html:not(.dark) .bg-slate-800\/50 p.text-slate-300 {
-	    color: #334155 !important;
-	}
-	/* 生态关联关系 & 技术发展趋势：圆形图标背景 */
-	html:not(.dark) .bg-slate-800\/50 .bg-cyan-900\/50 { background-color: rgba(6, 182, 212, 0.12) !important; }
-	html:not(.dark) .bg-slate-800\/50 .bg-pink-900\/50 { background-color: rgba(236, 72, 153, 0.12) !important; }
-	html:not(.dark) .bg-slate-800\/50 .bg-emerald-900\/50 { background-color: rgba(16, 185, 129, 0.12) !important; }
-	html:not(.dark) .bg-slate-800\/50 .bg-violet-900\/50 { background-color: rgba(139, 92, 246, 0.12) !important; }
-
-	/* 3. 垂直搜索工具 & AI Agent工作台：标题文字颜色 */
-	html:not(.dark) .group-hover\:text-emerald-300:hover { color: #047857 !important; }
-	html:not(.dark) .group-hover\:text-pink-300:hover { color: #be185d !important; }
-	html:not(.dark) .text-emerald-300 { color: #047857 !important; }
-	html:not(.dark) .text-pink-300 { color: #be185d !important; }
-
-	/* 4. 生态关联关系 & 技术发展趋势：列表文字颜色 */
-	html:not(.dark) .text-slate-200 { color: #1e293b !important; }
-html:not(.dark) .bg-blue-600\/20 { background-color: rgba(37, 99, 235, 0.08) !important; }
-html:not(.dark) .bg-violet-600\/20 { background-color: rgba(139, 92, 246, 0.08) !important; }
-html:not(.dark) .bg-orange-500\/10 { background-color: rgba(249, 115, 22, 0.06) !important; }
-html:not(.dark) .bg-blue-500\/10 { background-color: rgba(37, 99, 235, 0.06) !important; }
-html:not(.dark) .bg-red-500\/10 { background-color: rgba(239, 68, 68, 0.06) !important; }
-html:not(.dark) .bg-green-500\/10 { background-color: rgba(16, 185, 129, 0.06) !important; }
-html:not(.dark) .bg-emerald-500\/20 { background-color: rgba(16, 185, 129, 0.08) !important; }
-
-/* 协同层标识字色 */
-html:not(.dark) .text-blue-300 { color: #1d4ed8 !important; }
-html:not(.dark) .text-violet-300 { color: #6d28d9 !important; }
-
-/* 表格 */
-html:not(.dark) thead.bg-white\/5 { background-color: rgba(0, 0, 0, 0.02) !important; }
-html:not(.dark) tr.border-white\/5 { border-color: rgba(0, 0, 0, 0.05) !important; }
-html:not(.dark) tbody.text-slate-300 { color: #334155 !important; }
-html:not(.dark) tr:hover { background-color: rgba(0, 0, 0, 0.012) !important; }
-html:not(.dark) .text-white.tracking-tight { color: #0f172a !important; }
-
-
-/* ==========================================
-   主题接管与映射：夜晚模式 (Dark Mode)
-   ========================================== */
-html.dark .bg-white,
-html.dark .bg-slate-50,
-html.dark .bg-slate-100 {
-    background-color: var(--color-bg-card) !important;
-}
-
-/* 选型建议背景 */
-html.dark .bg-gradient-to-b.from-white.to-slate-50 {
-    background-image: linear-gradient(to bottom, #0f172a, #0b0f19) !important;
-}
-
-/* 文字颜色重置 */
-html.dark .text-slate-900,
-html.dark .text-slate-800,
-html.dark .text-slate-700,
-html.dark .text-slate-600 {
-    color: var(--color-text-main) !important;
-}
-
-html.dark .text-slate-500 {
-    color: var(--color-text-muted) !important;
-}
-
-/* 亮色边框重置 */
-html.dark .border-slate-200,
-html.dark .border-slate-100 {
-    border-color: var(--glass-border) !important;
-}
-
-/* 产品卡片小色块背景与文字在夜晚模式下的反转 */
-html.dark .bg-blue-50 { background-color: rgba(37, 99, 235, 0.15) !important; color: #60a5fa !important; }
-html.dark .bg-emerald-50 { background-color: rgba(16, 185, 129, 0.15) !important; color: #34d399 !important; }
-html.dark .bg-violet-50 { background-color: rgba(139, 92, 246, 0.15) !important; color: #a78bfa !important; }
-html.dark .bg-rose-50 { background-color: rgba(244, 63, 94, 0.15) !important; color: #fb7185 !important; }
-html.dark .bg-orange-50 { background-color: rgba(249, 115, 22, 0.15) !important; color: #ff9d5c !important; }
-html.dark .bg-yellow-50 { background-color: rgba(234, 179, 8, 0.15) !important; color: #facc15 !important; }
-html.dark .bg-purple-50 { background-color: rgba(168, 85, 247, 0.15) !important; color: #c084fc !important; }
-html.dark .bg-cyan-50 { background-color: rgba(6, 182, 212, 0.15) !important; color: #22d3ee !important; }
-html.dark .bg-red-50 { background-color: rgba(239, 68, 68, 0.15) !important; color: #f87171 !important; }
-html.dark .bg-blue-100 { background-color: rgba(37, 99, 235, 0.25) !important; color: #60a5fa !important; }
-html.dark .bg-emerald-100 { background-color: rgba(16, 185, 129, 0.25) !important; color: #34d399 !important; }
-html.dark .bg-violet-100 { background-color: rgba(139, 92, 246, 0.25) !important; color: #a78bfa !important; }
-html.dark .bg-cyan-100 { background-color: rgba(6, 182, 212, 0.25) !important; color: #22d3ee !important; }
-html.dark .bg-rose-100 { background-color: rgba(244, 63, 94, 0.25) !important; color: #fb7185 !important; }
-html.dark .bg-orange-100 { background-color: rgba(249, 115, 22, 0.25) !important; color: #ff9d5c !important; }
-html.dark .bg-slate-200 { background-color: rgba(255, 255, 255, 0.15) !important; color: #e2e8f0 !important; }
-
-html.dark .text-blue-800, html.dark .text-blue-600 { color: #60a5fa !important; }
-html.dark .text-emerald-800, html.dark .text-emerald-600 { color: #34d399 !important; }
-html.dark .text-violet-800, html.dark .text-violet-600 { color: #a78bfa !important; }
-html.dark .text-cyan-700 { color: #22d3ee !important; }
-html.dark .text-violet-700 { color: #a78bfa !important; }
-html.dark .text-rose-700 { color: #fb7185 !important; }
-html.dark .text-orange-700 { color: #ff9d5c !important; }
-html.dark .text-emerald-700 { color: #34d399 !important; }
-
-html.dark .border-blue-100 { border-color: rgba(37, 99, 235, 0.2) !important; }
-html.dark .border-emerald-100 { border-color: rgba(16, 185, 129, 0.2) !important; }
-html.dark .border-violet-100 { border-color: rgba(139, 92, 246, 0.2) !important; }
-html.dark .border-red-100 { border-color: rgba(239, 68, 68, 0.2) !important; }
-html.dark .border-orange-100 { border-color: rgba(249, 115, 22, 0.2) !important; }
-html.dark .border-yellow-100 { border-color: rgba(234, 179, 8, 0.2) !important; }
-html.dark .border-purple-100 { border-color: rgba(168, 85, 247, 0.2) !important; }
-
-/* 渐变框背景适配 */
-html.dark .bg-gradient-to-br.from-blue-50.to-white,
-html.dark .bg-gradient-to-br.from-emerald-50.to-white,
-html.dark .bg-gradient-to-br.from-violet-50.to-white {
-    background-image: linear-gradient(135deg, rgba(30, 41, 59, 0.6) 0%, rgba(15, 23, 42, 0.8) 100%) !important;
-    border-color: rgba(255, 255, 255, 0.08) !important;
-}
-
-/* 选型表格适配 */
-html.dark table thead tr {
-    background-color: rgba(255, 255, 255, 0.03) !important;
-    border-bottom-color: rgba(255, 255, 255, 0.08) !important;
-}
-html.dark table tbody tr {
-    border-bottom-color: rgba(255, 255, 255, 0.04) !important;
-}
-html.dark table tbody tr:hover {
-    background-color: rgba(255, 255, 255, 0.015) !important;
-}
-
-/* 沟通案例 */
-html.dark .bg-gradient-to-r.from-blue-50.to-cyan-50 {
-    background-image: linear-gradient(90deg, rgba(37, 99, 235, 0.1) 0%, rgba(6, 182, 212, 0.1) 100%) !important;
-    border-color: rgba(37, 99, 235, 0.2) !important;
-}
-
-/* 沟通步骤时间线线段 */
-html.dark .bg-slate-200.hidden.md\:block {
-    background-color: rgba(255, 255, 255, 0.1) !important;
-}
-
-/* 主题按钮的样式微调 */
-#theme-toggle {
-    transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
-}
-
-html:not(.dark) #theme-toggle {
-    border-color: rgba(0, 0, 0, 0.08) !important;
-    background-color: transparent;
+/* 白天模式 · 切换按钮外观 */
+html[data-theme="light"] #theme-toggle {
+    background: #ffffff;
+    border-color: #e2e8f0;
     color: #475569;
+    box-shadow: 0 1px 3px rgba(15, 23, 42, 0.08);
+}
+html[data-theme="light"] #theme-toggle:hover {
+    background: #f8fafc;
+    border-color: #bfdbfe;
+    color: #2563eb;
+}
+html[data-theme="dark"] #theme-toggle:hover {
+    background: rgba(255, 255, 255, 0.12);
+    border-color: rgba(96, 165, 250, 0.45);
+    color: #60a5fa;
 }
 
-html:not(.dark) #theme-toggle:hover {
-    background-color: rgba(0, 0, 0, 0.05) !important;
-    color: #2563eb !important;
-    border-color: rgba(37, 99, 235, 0.3) !important;
-}
+/* 白天模式 · 补漏：SVG 中未映射的深色实心填充（交互层方框等） */
+html[data-theme="light"] svg [fill="#1e3a8a" i] { fill: #dbeafe; }
+html[data-theme="light"] svg [fill="#1e40af" i] { fill: #dbeafe; }
+html[data-theme="light"] svg [fill="#1d4ed8" i] { fill: #dbeafe; }
+html[data-theme="light"] svg [fill="#0c4a6e" i] { fill: #e0f2fe; }
+html[data-theme="light"] svg [fill="#164e63" i] { fill: #cffafe; }
+html[data-theme="light"] svg [fill="#134e4a" i] { fill: #ccfbf1; }
+html[data-theme="light"] svg [fill="#14532d" i] { fill: #dcfce7; }
+html[data-theme="light"] svg [fill="#701a75" i] { fill: #fae8ff; }
+html[data-theme="light"] svg [fill="#831843" i] { fill: #fce7f3; }
+html[data-theme="light"] svg [fill="#881337" i] { fill: #ffe4e6; }
+html[data-theme="light"] svg [fill="#7f1d1d" i] { fill: #fee2e2; }
+html[data-theme="light"] svg [fill="#7c2d12" i] { fill: #ffedd5; }
+html[data-theme="light"] svg [fill="#78350f" i] { fill: #fef3c7; }
+html[data-theme="light"] svg [fill="#713f12" i] { fill: #fef9c3; }
+html[data-theme="light"] svg [fill="#581c87" i] { fill: #f3e8ff; }
+html[data-theme="light"] svg [fill="#4c1d95" i] { fill: #ede9fe; }
+html[data-theme="light"] svg [fill="#3b0764" i] { fill: #fae8ff; }
+html[data-theme="light"] svg [fill="#042f2e" i] { fill: #ccfbf1; }
+html[data-theme="light"] svg [fill="#022c22" i] { fill: #d1fae5; }
 
-html.dark #theme-toggle {
-    border-color: rgba(255, 255, 255, 0.1) !important;
-    background-color: transparent;
-    color: #94a3b8;
-}
-
-html.dark #theme-toggle:hover {
-    background-color: rgba(255, 255, 255, 0.08) !important;
-    color: #60a5fa !important;
-    border-color: rgba(96, 165, 250, 0.3) !important;
-}
-
+/* 白天模式 · SVG 弱化文字再加深一档（浅底上对比度不足） */
+html[data-theme="light"] svg text[fill="#94a3b8" i] { fill: #475569; }
+html[data-theme="light"] svg text[fill="#64748b" i] { fill: #475569; }
+html[data-theme="light"] svg text[fill="#34d399" i] { fill: #047857; }
+html[data-theme="light"] svg text[fill="#6ee7b7" i] { fill: #047857; }
+html[data-theme="light"] svg text[fill="#a8a29e" i] { fill: #44403c; }
