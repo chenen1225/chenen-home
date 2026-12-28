@@ -1,0 +1,27 @@
+# robots.txt — www.chenen.club
+# 最后更新：2026-12-28
+
+User-agent: *
+Allow: /
+Disallow: /admin.html
+Disallow: /admin.js
+Disallow: /admin-style.css
+Disallow: /gaoqi-ai-assistant-wechat.html
+Disallow: /hifly.db
+Disallow: /node_modules/
+Disallow: /.git/
+Disallow: /tools/
+Disallow: /cherry-studio-agents.json
+
+# 主要抓取源
+User-agent: Baiduspider
+Allow: /
+Disallow: /admin.html
+
+User-agent: bingbot
+Allow: /
+
+User-agent: Googlebot
+Allow: /
+
+Sitemap: https://www.chenen.club/sitemap.xml
